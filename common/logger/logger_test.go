@@ -2,10 +2,11 @@ package logger_test
 
 import (
 	"encoding/json"
-	"fmt"
+	"log"
 	"os"
 	"testing"
 	"time"
+
 	logger "github.com/slodkiadrianek/Go-API-template/common/logger"
 	"gotest.tools/v3/assert"
 )
@@ -19,7 +20,7 @@ var (
 func removeDirectoryAfterTest() {
 	err := os.RemoveAll(pathToLogDirectory)
 	if err != nil {
-		fmt.Println(err)
+		log.Println(err)
 	}
 }
 
@@ -30,7 +31,7 @@ func removeFile(t *testing.T, actualDate string) {
 	}
 }
 
-type log struct {
+type logInfo struct {
 	Date      string
 	TypeOfLog string
 	Message   string
@@ -49,22 +50,25 @@ func TestLoggerInfo(t *testing.T) {
 		{
 			name:               "Log with message",
 			message:            "Test string",
-			expectedContentLen: 211,
+			expectedContentLen: 219,
 			expectedTypeOfLog:  "INFO",
 		},
 	}
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := logger.New(pathToLogDirectory, dateFormat, timeFormat)
-			logger.Info(testCase.message, "")
-			logger.Close()
+			loggerSvc := logger.New(pathToLogDirectory, dateFormat, timeFormat)
+			loggerSvc.Info(testCase.message, "")
+			err := loggerSvc.Close()
+			if err != nil {
+				panic(err)
+			}
 
 			actualDate := time.Now().Format(dateFormat)
 			content, _ := os.ReadFile(pathToLogDirectory + actualDate + ".json")
 
-			var logs []log
-			err := json.Unmarshal(content, &logs)
+			var logs []logInfo
+			err = json.Unmarshal(content, &logs)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -91,22 +95,25 @@ func TestLoggerWarning(t *testing.T) {
 		{
 			name:               "Log with message",
 			message:            "Test string",
-			expectedContentLen: 214,
+			expectedContentLen: 222,
 			expectedTypeOfLog:  "WARNING",
 		},
 	}
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := logger.New(pathToLogDirectory, dateFormat, timeFormat)
-			logger.Warning(testCase.message, "")
-			logger.Close()
+			loggerSvc := logger.New(pathToLogDirectory, dateFormat, timeFormat)
+			loggerSvc.Warning(testCase.message, "")
+			err := loggerSvc.Close()
+			if err != nil {
+				panic(err)
+			}
 
 			actualDate := time.Now().Format(dateFormat)
 			content, _ := os.ReadFile(pathToLogDirectory + actualDate + ".json")
 
-			var logs []log
-			err := json.Unmarshal(content, &logs)
+			var logs []logInfo
+			err = json.Unmarshal(content, &logs)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -133,22 +140,25 @@ func TestLoggerError(t *testing.T) {
 		{
 			name:               "Log with message",
 			message:            "Test string",
-			expectedContentLen: 212,
+			expectedContentLen: 220,
 			expectedTypeOfLog:  "ERROR",
 		},
 	}
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := logger.New(pathToLogDirectory, dateFormat, timeFormat)
-			logger.Error(testCase.message, "")
-			logger.Close()
+			loggerSvc := logger.New(pathToLogDirectory, dateFormat, timeFormat)
+			loggerSvc.Error(testCase.message, "")
+			err := loggerSvc.Close()
+			if err != nil {
+				panic(err)
+			}
 
 			actualDate := time.Now().Format(dateFormat)
 			content, _ := os.ReadFile(pathToLogDirectory + actualDate + ".json")
 
-			var logs []log
-			err := json.Unmarshal(content, &logs)
+			var logs []logInfo
+			err = json.Unmarshal(content, &logs)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -183,18 +193,21 @@ func TestLoggerValidate(t *testing.T) {
 		t.Run(testCase.name, func(t *testing.T) {
 			actualDate := time.Now().Format(dateFormat)
 
-			logger := logger.New(pathToLogDirectory, dateFormat, timeFormat)
+			loggerSvc := logger.New(pathToLogDirectory, dateFormat, timeFormat)
 
 			removeFile(t, actualDate)
 
-			logger.StartTime = time.Now().Add(time.Hour * time.Duration(-24)).Format(dateFormat)
-			logger.Validate()
-			logger.Close()
+			loggerSvc.StartTime = time.Now().Add(time.Hour * time.Duration(-24)).Format(dateFormat)
+			loggerSvc.Validate()
+			err := loggerSvc.Close()
+			if err != nil {
+				panic(err)
+			}
 
 			content, _ := os.ReadFile(pathToLogDirectory + actualDate + ".json")
 
-			var logs []log
-			err := json.Unmarshal(content, &logs)
+			var logs []logInfo
+			err = json.Unmarshal(content, &logs)
 			if err != nil {
 				t.Fatal(err)
 			}

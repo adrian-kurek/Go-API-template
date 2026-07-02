@@ -2,14 +2,14 @@ package middleware_test
 
 import (
 	"errors"
-	"fmt"
+	"log"
 	"net/http"
 	"os"
 	"testing"
 
 	"github.com/slodkiadrianek/Go-API-template/common/interfaces"
-	authenticationMiddleware "github.com/slodkiadrianek/Go-API-template/common/middleware"
 	"github.com/slodkiadrianek/Go-API-template/common/logger"
+	authenticationMiddleware "github.com/slodkiadrianek/Go-API-template/common/middleware"
 	config "github.com/slodkiadrianek/Go-API-template/config"
 	"github.com/slodkiadrianek/Go-API-template/internal/user/model"
 	userModel "github.com/slodkiadrianek/Go-API-template/internal/user/model"
@@ -21,7 +21,7 @@ func setupAuthControllerDependencies() (*logger.Logger, string, string) {
 	loggerService := logger.New("./logs", "2006-01-02", "15:04:05")
 	defer func() {
 		if closeErr := loggerService.Close(); closeErr != nil {
-			fmt.Println("failed to properly close file with logs:%s", closeErr.Error())
+			log.Println("failed to properly close file with logs:%s", closeErr.Error())
 		}
 	}()
 
