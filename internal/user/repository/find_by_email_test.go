@@ -1,4 +1,4 @@
-package repository
+package repository_test
 
 import (
 	"context"
@@ -10,6 +10,7 @@ import (
 
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/lib/pq"
+	userRepository "github.com/slodkiadrianek/Go-API-template/internal/user/repository"
 )
 func TestFindByEmail(t *testing.T) {
 	type args struct {
@@ -94,7 +95,7 @@ func TestFindByEmail(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService := setupUserRepositoryDependencies()
 			db, ctx := testScenario.setupMock()
-			authRepository := NewUserRepository(loggerService, db)
+			authRepository := userRepository.NewUserRepository(loggerService, db)
 			_,err := authRepository.FindByEmail(ctx, "joedoe@gmail.com")
 
 			if (err != nil) != testScenario.wantErr {

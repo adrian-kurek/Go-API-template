@@ -1,4 +1,4 @@
-package repository
+package repository_test
 
 import (
 	"context"
@@ -9,6 +9,7 @@ import (
 	"github.com/DATA-DOG/go-sqlmock"
 	"github.com/lib/pq"
 	authDTO "github.com/slodkiadrianek/Go-API-template/internal/auth/DTO"
+	userRepository "github.com/slodkiadrianek/Go-API-template/internal/user/repository"
 )
 
 func TestCreate(t *testing.T) {
@@ -85,7 +86,7 @@ func TestCreate(t *testing.T) {
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			}
 			db, ctx := testScenario.setupMock()
-			authRepository := NewUserRepository(loggerService, db)
+			authRepository := userRepository.NewUserRepository(loggerService, db)
 			err := authRepository.Create(ctx, user, []byte("test"))
 
 			if (err != nil) != testScenario.wantErr {

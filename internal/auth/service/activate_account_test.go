@@ -1,4 +1,4 @@
-package service
+package service_test
 
 import (
 	"context"
@@ -8,13 +8,14 @@ import (
 
 	"github.com/slodkiadrianek/Go-API-template/test/mocks"
 	authMocks "github.com/slodkiadrianek/Go-API-template/test/mocks/auth"
+	authService "github.com/slodkiadrianek/Go-API-template/internal/auth/service"
 	"github.com/stretchr/testify/mock"
 )
 
 func TestActivateAccount(t *testing.T) {
 	type args struct {
 		title     string
-		setupMock func() authRepository
+		setupMock func() authService.AuthRepository
 		wantErr   bool
 		err       error
 	}
@@ -22,7 +23,7 @@ func TestActivateAccount(t *testing.T) {
 	testsScenarios := []args{
 		{
 			title: "with proper data",
-			setupMock: func() authRepository {
+			setupMock: func() authService.AuthRepository {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthRepository.On("ActivateAccount", mock.Anything, mock.Anything).Return(nil)
 				return mAuthRepository
@@ -32,7 +33,7 @@ func TestActivateAccount(t *testing.T) {
 		},
 		{
 			title: "ActivateAccount failed",
-			setupMock: func() authRepository {
+			setupMock: func() authService.AuthRepository {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthRepository.On("ActivateAccount", mock.Anything, mock.Anything).Return(errors.New("failed to activate account"))
 				return mAuthRepository
@@ -52,7 +53,7 @@ func TestActivateAccount(t *testing.T) {
 			emailService := new(authMocks.MockEmailService)
 			userRepository := new(mocks.MockUserRepository)
 			authorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-			authService := NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
 
 			err := authService.ActivateAccount(ctx, 1)
 			if (err != nil) != testScenario.wantErr {

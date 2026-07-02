@@ -1,10 +1,11 @@
-package service
+package service_test
 
 import (
 	"os"
 	"testing"
 
 	config "github.com/slodkiadrianek/Go-API-template/config"
+	mailService "github.com/slodkiadrianek/Go-API-template/internal/mail"
 	mocks "github.com/slodkiadrianek/Go-API-template/test/mocks/auth"
 	"github.com/stretchr/testify/mock"
 )
@@ -41,7 +42,7 @@ func TestSendEmail(t *testing.T) {
 			loggerService := setupAuthServiceDependencies()
 			hostEmail := os.Getenv("HOST_EMAIL")
 			emailPassword := os.Getenv("PASSWORD_EMAIL")
-			emailService := NewEmailService(hostEmail, emailPassword, loggerService)
+			emailService := mailService.NewEmailService(hostEmail, emailPassword, loggerService)
 			err = emailService.SendEmail(testScenario.to, "subject", "body")
 
 			if (err != nil) != testScenario.wantErr {

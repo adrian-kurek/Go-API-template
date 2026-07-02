@@ -1,4 +1,4 @@
-package log
+package log_test
 
 import (
 	"encoding/json"
@@ -6,7 +6,7 @@ import (
 	"os"
 	"testing"
 	"time"
-
+	logger "github.com/slodkiadrianek/Go-API-template/common/log"
 	"gotest.tools/v3/assert"
 )
 
@@ -56,7 +56,7 @@ func TestLoggerInfo(t *testing.T) {
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := NewLogger(pathToLogDirectory, dateFormat, timeFormat)
+			logger := logger.NewLogger(pathToLogDirectory, dateFormat, timeFormat)
 			logger.Info(testCase.message, "")
 			logger.Close()
 
@@ -98,7 +98,7 @@ func TestLoggerWarning(t *testing.T) {
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := NewLogger(pathToLogDirectory, dateFormat, timeFormat)
+			logger := logger.NewLogger(pathToLogDirectory, dateFormat, timeFormat)
 			logger.Warning(testCase.message, "")
 			logger.Close()
 
@@ -140,7 +140,7 @@ func TestLoggerError(t *testing.T) {
 
 	for _, testCase := range testsCases {
 		t.Run(testCase.name, func(t *testing.T) {
-			logger := NewLogger(pathToLogDirectory, dateFormat, timeFormat)
+			logger := logger.NewLogger(pathToLogDirectory, dateFormat, timeFormat)
 			logger.Error(testCase.message, "")
 			logger.Close()
 
@@ -183,12 +183,12 @@ func TestLoggerValidate(t *testing.T) {
 		t.Run(testCase.name, func(t *testing.T) {
 			actualDate := time.Now().Format(dateFormat)
 
-			logger := NewLogger(pathToLogDirectory, dateFormat, timeFormat)
+			logger := logger.NewLogger(pathToLogDirectory, dateFormat, timeFormat)
 
 			removeFile(t, actualDate)
 
-			logger.startTime = time.Now().Add(time.Hour * time.Duration(-24)).Format(dateFormat)
-			logger.validate()
+			logger.StartTime = time.Now().Add(time.Hour * time.Duration(-24)).Format(dateFormat)
+			logger.Validate()
 			logger.Close()
 
 			content, _ := os.ReadFile(pathToLogDirectory + actualDate + ".json")

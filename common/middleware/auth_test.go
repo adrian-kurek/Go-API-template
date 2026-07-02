@@ -1,4 +1,4 @@
-package middleware
+package middleware_test
 
 import (
 	"errors"
@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/slodkiadrianek/Go-API-template/common/interfaces"
+	authenticationMiddleware "github.com/slodkiadrianek/Go-API-template/common/middleware"
 	"github.com/slodkiadrianek/Go-API-template/common/log"
 	config "github.com/slodkiadrianek/Go-API-template/config"
 	"github.com/slodkiadrianek/Go-API-template/internal/user/model"
@@ -69,7 +70,7 @@ func TestGenerateRefreshToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := new(mocks.MockCacheService)
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			token, err := authorizationMiddleware.GenerateRefreshToken()
 
@@ -104,7 +105,7 @@ func TestHashToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := new(mocks.MockCacheService)
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			if got := authorizationMiddleware.HashToken(testScenario.token); got != testScenario.want {
 				t.Errorf("HashToken() = %v, want %v", got, testScenario.want)
@@ -130,7 +131,7 @@ func TestGenerateAccessToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := new(mocks.MockCacheService)
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			_, err := authorizationMiddleware.GenerateAccessToken(model.User{ID: 1, Email: "jode@gmail.com", Username: "jode1"})
 			if (err != nil) != testScenario.wantErr {
@@ -163,7 +164,7 @@ func TestParseClaimsToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := new(mocks.MockCacheService)
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			token, err := authorizationMiddleware.GenerateAccessToken(userModel.User{
 				ID:       1,
@@ -174,7 +175,7 @@ func TestParseClaimsToken(t *testing.T) {
 				panic(err)
 			}
 
-			_, user, err := authorizationMiddleware.parseClaimsFromToken(token)
+			_, user, err := authorizationMiddleware.ParseClaimsFromToken(token)
 
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("parseClaimsFromToken() err = %v, wantErr = %v", err, testScenario.wantErr)
@@ -258,7 +259,7 @@ func TestVerifyToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := testScenario.setupMock()
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			token, err := authorizationMiddleware.GenerateAccessToken(userModel.User{
 				ID:       1,
@@ -377,7 +378,7 @@ func TestBlacklistUser(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService, accessTokenSecret, refreshTokenSecret := setupAuthControllerDependencies()
 			cacheService := testScenario.setupMock()
-			authorizationMiddleware := NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+			authorizationMiddleware := authenticationMiddleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
 
 			token, err := authorizationMiddleware.GenerateAccessToken(userModel.User{
 				ID:       1,

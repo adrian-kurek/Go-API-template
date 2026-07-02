@@ -19,7 +19,7 @@ import (
 
 const authTimeout = 2 * time.Second
 
-type authService interface {
+type AuthService interface {
 	Register(ctx context.Context, user dto.CreateUser) error
 	Login(ctx context.Context, loginData dto.LoginUser, ipAddress, deviceInfo string) (string, []byte, error)
 	RefreshToken(ctx context.Context, token []byte) (string, error)
@@ -30,11 +30,11 @@ type authService interface {
 
 type AuthHandler struct {
 	loggerService            commonInterfaces.Logger
-	authService              authService
+	authService              AuthService
 	authenticationMiddleware commonInterfaces.AuthenticationMiddleware
 }
 
-func NewAuthHandler(loggerService commonInterfaces.Logger, authService authService, authenticationMiddleware commonInterfaces.AuthenticationMiddleware) *AuthHandler {
+func NewAuthHandler(loggerService commonInterfaces.Logger, authService AuthService, authenticationMiddleware commonInterfaces.AuthenticationMiddleware) *AuthHandler {
 	return &AuthHandler{
 		loggerService:            loggerService,
 		authService:              authService,

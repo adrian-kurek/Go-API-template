@@ -1,4 +1,4 @@
-package handler
+package handler_test
 
 import (
 	"bytes"
@@ -12,6 +12,7 @@ import (
 	jsonutil "github.com/slodkiadrianek/Go-API-template/common/json_util"
 	authDTO "github.com/slodkiadrianek/Go-API-template/internal/auth/DTO"
 	authMocks "github.com/slodkiadrianek/Go-API-template/test/mocks/auth"
+	authHandler"github.com/slodkiadrianek/Go-API-template/internal/auth/handler"
 	"github.com/stretchr/testify/mock"
 )
 
@@ -19,7 +20,7 @@ func TestLogin(t *testing.T) {
 	type args struct {
 		title           string
 		bodyRequestData authDTO.LoginUser
-		setupMocks      func() (commonInterfaces.AuthenticationMiddleware, authService, http.ResponseWriter)
+		setupMocks      func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter)
 		wantErr         bool
 		err             error
 	}
@@ -31,7 +32,7 @@ func TestLogin(t *testing.T) {
 				Email:    "joeDoe1@gmail.com",
 				Password: "zaqwerfdsafsa@!44",
 			},
-			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authService, http.ResponseWriter) {
+			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				mAuthService.On("Login", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return("12312", []byte("1233445"), nil)
@@ -46,7 +47,7 @@ func TestLogin(t *testing.T) {
 				Email:    "joeDoe1gmail.com",
 				Password: "zaqwerfdsafsa@!44",
 			},
-			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authService, http.ResponseWriter) {
+			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				mAuthService.On("Login", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return("12312", []byte("1233445"), nil)
@@ -56,12 +57,12 @@ func TestLogin(t *testing.T) {
 			err:     errors.New("api error: the Email field must be a valid email address"),
 		},
 		{
-			title: "authService.Login failed",
+			title: "authHandler.AuthService.Login failed",
 			bodyRequestData: authDTO.LoginUser{
 				Email:    "joeDoe1@gmail.com",
 				Password: "zaqwerfdsafsa@!44",
 			},
-			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authService, http.ResponseWriter) {
+			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				mAuthService.On("Login", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return("", []byte(""), errors.New("failed to process the data"))
@@ -76,7 +77,7 @@ func TestLogin(t *testing.T) {
 				Email:    "joeDoe1@gmail.com",
 				Password: "zaqwerfdsafsa@!44",
 			},
-			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authService, http.ResponseWriter) {
+			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				mAuthService.On("Login", mock.Anything, mock.Anything, mock.Anything, mock.Anything).Return("", []byte(""), context.DeadlineExceeded)
@@ -91,7 +92,7 @@ func TestLogin(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			loggerService := setupAuthHandlerDependencies()
 			authorizationMiddleware, authService, w := testScenario.setupMocks()
-			authController := NewAuthHandler(loggerService, authService, authorizationMiddleware)
+			authController := authHandler.NewAuthHandler(loggerService, authService, authorizationMiddleware)
 
 			bodyBytes, err := jsonutil.MarshalData(testScenario.bodyRequestData)
 			if err != nil {

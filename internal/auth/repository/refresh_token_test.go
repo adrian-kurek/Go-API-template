@@ -1,4 +1,4 @@
-package repository
+package repository_test
 
 import (
 	"context"
@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"github.com/DATA-DOG/go-sqlmock"
+	authRepository "github.com/slodkiadrianek/Go-API-template/internal/auth/repository"
 )
 
 func TestInsertRefreshToken(t *testing.T) {
@@ -70,7 +71,7 @@ func TestInsertRefreshToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			db, ctx := testScenario.setupMock()
 			loggerService := setupAuthRepositoryDependencies()
-			authRepository := NewAuthRepository(loggerService, db)
+			authRepository := authRepository.NewAuthRepository(loggerService, db)
 			err := authRepository.InsertRefreshToken(ctx, "192.168.0.1", "chrome", "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbnN0cnVjdG9yTlIiOiItIiwiZXhwIjoxNzc5MDI2ODg4fQ.EMN_WVoAKPq0ocqd9AsAKcXE3RRCpk6erPZhBuiNP68", 1)
 
 			if (err != nil) != testScenario.wantErr {
@@ -221,7 +222,7 @@ func TestGetRefreshTokenByTokenHash(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			db, ctx := testScenario.setupMock()
 			loggerService := setupAuthRepositoryDependencies()
-			authRepository := NewAuthRepository(loggerService, db)
+			authRepository := authRepository.NewAuthRepository(loggerService, db)
 			_, err := authRepository.GetRefreshTokenByTokenHash(ctx, "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbnN0cnVjdG9yTlIiOiItIiwiZXhwIjoxNzc5MDI2ODg4fQ.EMN_WVoAKPq0ocqd9AsAKcXE3RRCpk6erPZhBuiNP68")
 
 			if (err != nil) != testScenario.wantErr {
@@ -295,7 +296,7 @@ func TestUpdateLastTimeUsedToken(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			db, ctx := testScenario.setupMock()
 			loggerService := setupAuthRepositoryDependencies()
-			authRepository := NewAuthRepository(loggerService, db)
+			authRepository := authRepository.NewAuthRepository(loggerService, db)
 			err := authRepository.UpdateLastTimeUsedToken(ctx, "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpbnN0cnVjdG9yTlIiOiItIiwiZXhwIjoxNzc5MDI2ODg4fQ.EMN_WVoAKPq0ocqd9AsAKcXE3RRCpk6erPZhBuiNP68")
 
 			if (err != nil) != testScenario.wantErr {
@@ -363,7 +364,7 @@ func TestRemoveTokenFromDB(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			db, ctx := testScenario.setupMock()
 			loggerService := setupAuthRepositoryDependencies()
-			authRepository := NewAuthRepository(loggerService, db)
+			authRepository := authRepository.NewAuthRepository(loggerService, db)
 			err := authRepository.RemoveTokenFromDB(ctx, "fjkenfnewfehuioewoffweof")
 
 			if (err != nil) != testScenario.wantErr {
@@ -431,7 +432,7 @@ func TestRemoveTokensFromDBByUserID(t *testing.T) {
 		t.Run(testScenario.title, func(t *testing.T) {
 			db, ctx := testScenario.setupMock()
 			loggerService := setupAuthRepositoryDependencies()
-			authRepository := NewAuthRepository(loggerService, db)
+			authRepository := authRepository.NewAuthRepository(loggerService, db)
 			err := authRepository.RemoveTokensFromDBByUserID(ctx, 1)
 
 			if (err != nil) != testScenario.wantErr {

@@ -1,4 +1,4 @@
-package service
+package service_test
 
 import (
 	"context"
@@ -10,12 +10,13 @@ import (
 	"github.com/slodkiadrianek/Go-API-template/test/mocks"
 	authMocks "github.com/slodkiadrianek/Go-API-template/test/mocks/auth"
 	"github.com/stretchr/testify/mock"
+	authService "github.com/slodkiadrianek/Go-API-template/internal/auth/service"
 )
 
 func TestLogoutUser(t *testing.T) {
 	type args struct {
 		title     string
-		setupMock func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
 		wantErr   bool
 		err       error
 	}
@@ -24,7 +25,7 @@ func TestLogoutUser(t *testing.T) {
 		{
 			title: "with proper data",
 
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -39,7 +40,7 @@ func TestLogoutUser(t *testing.T) {
 		{
 			title: "RemoveTokenFromDB failed",
 
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -61,7 +62,7 @@ func TestLogoutUser(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService :=  authService.NewAuthService(loggerService,userRepository, authRepository, authorizationMiddleware, emailService)
 
 			err := authService.LogoutUser(ctx, []byte("123456"))
 			if (err != nil) != testScenario.wantErr {
@@ -80,7 +81,7 @@ func TestLogoutUser(t *testing.T) {
 func TestLogoutUserFromAllDevices(t *testing.T) {
 	type args struct {
 		title     string
-		setupMock func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
 		wantErr   bool
 		err       error
 	}
@@ -88,7 +89,7 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 	testsScenarios := []args{
 		{
 			title: "with proper data",
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -102,7 +103,7 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title: "RemoveTokenFromDB failed",
 
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -123,7 +124,7 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
 
 			err := authService.LogoutUserFromAllDevices(ctx, 2)
 			if (err != nil) != testScenario.wantErr {

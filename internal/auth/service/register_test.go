@@ -1,4 +1,4 @@
-package service
+package service_test
 
 import (
 	"context"
@@ -11,6 +11,7 @@ import (
 	userModel "github.com/slodkiadrianek/Go-API-template/internal/user/model"
 	"github.com/slodkiadrianek/Go-API-template/test/mocks"
 	authMocks "github.com/slodkiadrianek/Go-API-template/test/mocks/auth"
+	authService "github.com/slodkiadrianek/Go-API-template/internal/auth/service"
 	"github.com/stretchr/testify/mock"
 )
 
@@ -18,7 +19,7 @@ func TestRegister(t *testing.T) {
 	type args struct {
 		title     string
 		user      authDTO.CreateUser
-		setupMock func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
 		wantErr   bool
 		err       error
 	}
@@ -31,7 +32,7 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -52,7 +53,7 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -73,7 +74,7 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -92,7 +93,7 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authRepository, userRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -115,7 +116,7 @@ func TestRegister(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
 
 			err := authService.Register(ctx, testScenario.user)
 
