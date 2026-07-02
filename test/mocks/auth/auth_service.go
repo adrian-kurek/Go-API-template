@@ -36,7 +36,7 @@ func (m *MockAuthService) LogoutUserFromAllDevices(ctx context.Context, userID i
 	return args.Error(0)
 }
 
-func (as *MockAuthService) ActivateAccount(ctx context.Context, userID int) error {
-	args := as.Called(ctx, userID)
+func (m *MockAuthService) ActivateAccount(ctx context.Context, userID int) error {
+	args := m.Called(ctx, userID)
 	return args.Error(0)
 }
