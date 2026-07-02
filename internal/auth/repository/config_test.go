@@ -4,7 +4,7 @@ import (
 	"os"
 	"testing"
 
-	"github.com/slodkiadrianek/Go-API-template/common/log"
+	"github.com/slodkiadrianek/Go-API-template/common/logger"
 )
 
 func TestMain(m *testing.M) {
@@ -13,7 +13,7 @@ func TestMain(m *testing.M) {
 	os.Exit(code)
 }
 
-func setupAuthRepositoryDependencies() *log.Logger {
-	loggerService := log.NewLogger("./logs", "2006-01-02", "15:04:05")
+func setupAuthRepositoryDependencies() *logger.Logger {
+	loggerService := logger.New("./logs", "2006-01-02", "15:04:05")
 	return loggerService
 }

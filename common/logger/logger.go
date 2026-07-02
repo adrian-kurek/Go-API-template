@@ -1,9 +1,11 @@
-package log
+// Package log holds whole loggic assosiated with logger and test to it
+package logger
 
 import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"log"
 	"os"
 	"time"
 )
@@ -23,7 +25,7 @@ type Logger struct {
 	StartTime  string
 }
 
-func NewLogger(logDir string, dateFormat string, timeFormat string) *Logger {
+func New(logDir string, dateFormat string, timeFormat string) *Logger {
 	logger := &Logger{
 		logDir:     logDir,
 		dateFormat: dateFormat,
@@ -41,9 +43,9 @@ func (l *Logger) getLogTime() string {
 
 func (l *Logger) printDataToTheConsole(data ...any) {
 	if len(data) > 0 {
-		fmt.Print(" ")
+		log.Print(" s")
 		for _, d := range data {
-			fmt.Print(d, " ")
+			log.Print(d, " ")
 		}
 	}
 }
@@ -58,15 +60,18 @@ func (l *Logger) printHeaderToTheConsole(message, typeOfLog, logTime string) {
 	case "ERROR":
 		color = red
 	}
-	fmt.Println(color + "[" + typeOfLog + ": " + logTime + "] " + message)
+	log.Println(color + "[" + typeOfLog + ": " + logTime + "] " + message)
 }
 
 func (l *Logger) printLogToTheConsole(message, typeOfLog, logTime string, data any) {
+	log.SetFlags(0)
+
 	l.printHeaderToTheConsole(message, typeOfLog, logTime)
 
 	l.printDataToTheConsole(data)
 
-	fmt.Println(reset)
+	log.Println(reset)
+	log.SetFlags(1)
 }
 
 func (l *Logger) emit(message, typeOfLog string, data any) {
@@ -79,7 +84,8 @@ func (l *Logger) emit(message, typeOfLog string, data any) {
 
 	l.printLogToTheConsole(message, typeOfLog, logTime, data)
 
-	fileContentToAdd := fmt.Sprintf(",{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
+	fileContentToAdd := fmt.Sprintf(
+		",{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
 		logTime,
 		typeOfLog,
 		message,
@@ -88,7 +94,7 @@ func (l *Logger) emit(message, typeOfLog string, data any) {
 
 	_, err = l.file.WriteString(fileContentToAdd)
 	if err != nil {
-		fmt.Println("something went wrong during writing to data to the file")
+		log.Println("something went wrong during writing to data to the file")
 	}
 }
 
@@ -121,29 +127,35 @@ func (l *Logger) initializeLogger() {
 		}
 		lastBrace := bytes.LastIndexByte(content, '}')
 		if lastBrace == -1 {
-			l.file.WriteString("[")
+			_, err = l.file.WriteString("[")
+			if err != nil {
+				panic(err)
+			}
 		} else {
-			os.Truncate(l.logDir+"/"+filename+".json", int64(lastBrace+1))
+			err = os.Truncate(l.logDir+"/"+filename+".json", int64(lastBrace+1))
+			if err != nil {
+				panic(err)
+			}
 			_, err = l.file.WriteString(",")
 			if err != nil {
-				fmt.Println("something went wrong during writing to data to the file")
+				log.Println("something went wrong during writing to data to the file")
 			}
 		}
 	} else {
 		_, err = l.file.WriteString("[")
 		if err != nil {
-			fmt.Println("something went wrong during writing to data to the file")
+			log.Println("something went wrong during writing to data to the file")
 		}
 	}
 
-	fileContentToAdd := fmt.Sprintf("{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
-		l.getLogTime(), "INFO", "successfully created logger", []byte("{}"))
+	fileContentToAdd := fmt.Sprintf(
+		"{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
+		l.getLogTime(), "INFO", "successfully initialized new logger", []byte("{}"))
 
 	_, err = l.file.WriteString(fileContentToAdd)
 	if err != nil {
-		fmt.Println("something went wrong during writing to data to the file")
+		log.Println("something went wrong during writing to data to the file")
 	}
-	l.Info("successfully initialized new logger", nil)
 }
 
 func (l *Logger) Validate() {
@@ -151,16 +163,16 @@ func (l *Logger) Validate() {
 
 	if actualDate != l.StartTime {
 
-		fmt.Println("closing old file and creating the new one for new date")
+		log.Println("closing old file and creating the new one for new date")
 
 		_, err := l.file.WriteString("]")
 		if err != nil {
-			fmt.Println("something went wrong during writing  data to the file")
+			log.Println("something went wrong during writing  data to the file")
 		}
 
 		err = l.file.Close()
 		if err != nil {
-			fmt.Println("something went wrong during writing  data to the file")
+			log.Println("something went wrong during writing  data to the file")
 		}
 
 		l.StartTime = actualDate
@@ -174,15 +186,16 @@ func (l *Logger) Validate() {
 		l.file = file
 		_, err = l.file.WriteString("[")
 		if err != nil {
-			fmt.Println("something went wrong during writing  data to the file")
+			log.Println("something went wrong during writing  data to the file")
 		}
 
-		fileContentToAdd := fmt.Sprintf("{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
+		fileContentToAdd := fmt.Sprintf(
+			"{\n\t\"date\": \"%s\",\n\t\"typeOfLog\": \"%s\",\n\t\"message\": \"%s\",\n\t\"data\": %s\n}",
 			l.getLogTime(), "INFO", "successfully created new file", []byte("{}"))
 
 		_, err = l.file.WriteString(fileContentToAdd)
 		if err != nil {
-			fmt.Println("something went wrong during writing  data to the file")
+			log.Println("something went wrong during writing  data to the file")
 		}
 	}
 }
@@ -197,6 +210,14 @@ func (l *Logger) Error(message string, data any) {
 	l.emit(message, "ERROR", data)
 }
 
+func (l *Logger) LogDBFields(query string, args any, err error) map[string]any {
+	return map[string]any{
+		"query": query,
+		"args":  args,
+		"error": err.Error(),
+	}
+}
+
 func (l *Logger) Warning(message string, data any) {
 	l.Validate()
 	l.emit(message, "WARNING", data)
@@ -204,12 +225,12 @@ func (l *Logger) Warning(message string, data any) {
 
 func (l *Logger) Close() error {
 	if l.file == nil {
-		fmt.Println("failed to close the file")
+		log.Println("failed to close the file")
 		return nil
 	}
 	_, err := l.file.WriteString("]")
 	if err != nil {
-		fmt.Println("something went wrong during writing  data to the file")
+		log.Println("something went wrong during writing  data to the file")
 		return err
 	}
 	err = l.file.Close()

@@ -9,7 +9,7 @@ import (
 
 	"github.com/slodkiadrianek/Go-API-template/common/interfaces"
 	authenticationMiddleware "github.com/slodkiadrianek/Go-API-template/common/middleware"
-	"github.com/slodkiadrianek/Go-API-template/common/log"
+	"github.com/slodkiadrianek/Go-API-template/common/logger"
 	config "github.com/slodkiadrianek/Go-API-template/config"
 	"github.com/slodkiadrianek/Go-API-template/internal/user/model"
 	userModel "github.com/slodkiadrianek/Go-API-template/internal/user/model"
@@ -17,8 +17,8 @@ import (
 	"github.com/stretchr/testify/mock"
 )
 
-func setupAuthControllerDependencies() (*log.Logger, string, string) {
-	loggerService := log.NewLogger("./logs", "2006-01-02", "15:04:05")
+func setupAuthControllerDependencies() (*logger.Logger, string, string) {
+	loggerService := logger.New("./logs", "2006-01-02", "15:04:05")
 	defer func() {
 		if closeErr := loggerService.Close(); closeErr != nil {
 			fmt.Println("failed to properly close file with logs:%s", closeErr.Error())

@@ -15,13 +15,13 @@ import (
 	authService "github.com/slodkiadrianek/Go-API-template/internal/auth/service"
 	mailService "github.com/slodkiadrianek/Go-API-template/internal/mail"
 
-	"github.com/slodkiadrianek/Go-API-template/common/log"
+	"github.com/slodkiadrianek/Go-API-template/common/logger"
 	"github.com/slodkiadrianek/Go-API-template/internal/server"
 	userRepository "github.com/slodkiadrianek/Go-API-template/internal/user/repository"
 )
 
 func main() {
-	loggerService := log.NewLogger("./logs", "2006-01-02", "15:04:05")
+	loggerService := logger.New("./logs", "2006-01-02", "15:04:05")
 	
 	err := config.SetupEnvVariables("./.env")
 	if err != nil {
