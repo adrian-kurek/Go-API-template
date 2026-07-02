@@ -21,7 +21,7 @@ func setupAuthControllerDependencies() (*logger.Logger, string, string) {
 	loggerService := logger.New("./logs", "2006-01-02", "15:04:05")
 	defer func() {
 		if closeErr := loggerService.Close(); closeErr != nil {
-			log.Println("failed to properly close file with logs:%s", closeErr.Error())
+			log.Printf("failed to properly close file with logs:%s", closeErr.Error())
 		}
 	}()
 
