@@ -18,7 +18,7 @@ type AuthRepository struct {
 	db            *sql.DB
 }
 
-func NewAuthRepository(loggerService commonInterfaces.Logger, db *sql.DB) *AuthRepository {
+func New(loggerService commonInterfaces.Logger, db *sql.DB) *AuthRepository {
 	return &AuthRepository{
 		loggerService: loggerService,
 		db:            db,

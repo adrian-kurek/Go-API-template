@@ -75,7 +75,7 @@ func TestLogoutUser(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService :=  authService.NewAuthService(
+			svc :=  authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -83,7 +83,7 @@ func TestLogoutUser(t *testing.T) {
 				emailService,
 			)
 
-			err := authService.LogoutUser(ctx, []byte("123456"))
+			err := svc.LogoutUser(ctx, []byte("123456"))
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("RefreshToken() error = %v, wantErr = %v", err, testScenario.wantErr)
 			}
@@ -155,7 +155,7 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(
+			svc := authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -163,7 +163,7 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 				emailService,
 			)
 
-			err := authService.LogoutUserFromAllDevices(ctx, 2)
+			err := svc.LogoutUserFromAllDevices(ctx, 2)
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("RefreshToken() error = %v, wantErr = %v", err, testScenario.wantErr)
 			}

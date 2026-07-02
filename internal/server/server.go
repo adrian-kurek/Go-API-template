@@ -27,7 +27,7 @@ type Server struct {
 	router *http.ServeMux
 }
 
-func NewServer(config *DependencyConfig) *Server {
+func New(config *DependencyConfig) *Server {
 	return &Server{
 		config: config,
 		router: http.NewServeMux(),
@@ -47,8 +47,8 @@ func (s *Server) Start() error {
 }
 
 func (s *Server) SetupRoutes() {
-	authHandler := routes.NewAuthHandler(&s.config.authHandler)
-	authHandler.SetupAuthHandlers(s.router)
+	authRout := routes.New(&s.config.authHandler)
+	authRout.SetupAuthRoutes(s.router)
 }
 
 func (s *Server) Shutdown(ctx context.Context) error {

@@ -54,7 +54,7 @@ func TestActivateAccount(t *testing.T) {
 			emailService := new(authMocks.MockEmailService)
 			userRepository := new(mocks.MockUserRepository)
 			authorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-			authService := authService.NewAuthService(
+			svc := authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -62,7 +62,7 @@ func TestActivateAccount(t *testing.T) {
 				emailService,
 			)
 
-			err := authService.ActivateAccount(ctx, 1)
+			err := svc.ActivateAccount(ctx, 1)
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("ActivateAccount() error = %v, wantErr = %v", err, testScenario.wantErr)
 			}

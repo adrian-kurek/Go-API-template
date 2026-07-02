@@ -34,7 +34,7 @@ type AuthHandler struct {
 	authenticationMiddleware commonInterfaces.AuthenticationMiddleware
 }
 
-func NewAuthHandler(
+func New(
 	loggerService commonInterfaces.Logger,
 	authService AuthService,
 	authenticationMiddleware commonInterfaces.AuthenticationMiddleware,

@@ -47,7 +47,7 @@ type AuthService struct {
 	emailService             EmailService
 }
 
-func NewAuthService(
+func New(
 	loggerService commonInterfaces.Logger,
 	userRepository UserRepository,
 	authRepository AuthRepository,

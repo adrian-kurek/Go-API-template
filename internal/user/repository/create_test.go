@@ -86,8 +86,8 @@ func TestCreate(t *testing.T) {
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			}
 			db, ctx := testScenario.setupMock()
-			authRepository := userRepository.NewUserRepository(loggerService, db)
-			err := authRepository.Create(ctx, user, []byte("test"))
+			repo := userRepository.New(loggerService, db)
+			err := repo.Create(ctx, user, []byte("test"))
 
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("Register() error = %v, wantErr = %v", err, testScenario.wantErr)

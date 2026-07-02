@@ -173,7 +173,7 @@ func TestRefreshToken(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(
+			svc := authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -181,7 +181,7 @@ func TestRefreshToken(t *testing.T) {
 				emailService,
 			)
 
-			_, err := authService.RefreshToken(ctx, testScenario.refreshToken)
+			_, err := svc.RefreshToken(ctx, testScenario.refreshToken)
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("RefreshToken() error = %v, wantErr = %v", err, testScenario.wantErr)
 			}

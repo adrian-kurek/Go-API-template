@@ -21,13 +21,13 @@ type AuthRoute struct {
 	authController authHandler
 }
 
-func NewAuthHandler(authController authHandler) *AuthRoute {
+func New(authController authHandler) *AuthRoute {
 	return &AuthRoute{
 		authController: authController,
 	}
 }
 
-func (ah *AuthRoute) SetupAuthHandlers(router *http.ServeMux) {
+func (ah *AuthRoute) SetupAuthRoutes(router *http.ServeMux) {
 	prefix := "/auth"
 	router.Handle(fmt.Sprintf("POST %s/register", prefix), request.Make(ah.authController.Register))
 	router.Handle(fmt.Sprintf("POST %s/login", prefix), request.Make(ah.authController.Login))

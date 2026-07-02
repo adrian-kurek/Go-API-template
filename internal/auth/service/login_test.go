@@ -334,7 +334,7 @@ func TestLogin(t *testing.T) {
 
 			authRepository, userRepository, authorizationMiddleware, emailService := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
-			authService := authService.NewAuthService(
+			svc := authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -345,7 +345,7 @@ func TestLogin(t *testing.T) {
 			ipAddress := "127.0.0.1:2137"
 			deviceInfo := "Apple computer"
 
-			_, _, err := authService.Login(ctx, testScenario.user, ipAddress, deviceInfo)
+			_, _, err := svc.Login(ctx, testScenario.user, ipAddress, deviceInfo)
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("Login() error = %v, wantErr = %v", err, testScenario.wantErr)
 			}

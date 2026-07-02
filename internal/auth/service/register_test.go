@@ -138,7 +138,7 @@ func TestRegister(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(
+			svc := authService.New(
 				loggerService,
 				userRepository,
 				authRepository,
@@ -146,7 +146,7 @@ func TestRegister(t *testing.T) {
 				emailService,
 			)
 
-			err := authService.Register(ctx, testScenario.user)
+			err := svc.Register(ctx, testScenario.user)
 
 			if (err != nil) != testScenario.wantErr {
 				t.Errorf("Register() error = %v, wantErr = %v", err, testScenario.wantErr)
