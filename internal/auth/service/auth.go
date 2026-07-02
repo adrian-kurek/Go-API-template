@@ -58,7 +58,7 @@ func (as *AuthService) Register(ctx context.Context, user authDTO.CreateUser) er
 	}
 
 	if userFromDB.ID != 0 {
-		err := errors.New("user with provided email already exists")
+		err = errors.New("user with provided email already exists")
 		as.loggerService.Info(err.Error(), user.Email)
 		return commonErrors.NewAPIError(http.StatusBadRequest, err.Error())
 	}
@@ -69,7 +69,7 @@ func (as *AuthService) Register(ctx context.Context, user authDTO.CreateUser) er
 		return err
 	}
 
-	if err := ctx.Err(); err != nil {
+	if err = ctx.Err(); err != nil {
 		return err
 	}
 
@@ -88,7 +88,7 @@ func (as *AuthService) Login(ctx context.Context, loginData authDTO.LoginUser, i
 	}
 
 	if userFromDB.ID == 0 {
-		err := errors.New("user with provided email not found")
+		err = errors.New("user with provided email not found")
 		as.loggerService.Info(err.Error(), loginData.Email)
 		return "", nil, commonErrors.NewAPIError(http.StatusNotFound, err.Error())
 	}
@@ -99,8 +99,8 @@ func (as *AuthService) Login(ctx context.Context, loginData authDTO.LoginUser, i
 			Email:    userFromDB.Email,
 			Username: userFromDB.Username,
 		}
-
-		accessToken, err := as.authenticationMiddleware.GenerateAccessToken(userAuthData)
+		var accessToken string
+		accessToken, err = as.authenticationMiddleware.GenerateAccessToken(userAuthData)
 		if err != nil {
 			return "", nil, err
 		}
@@ -118,13 +118,13 @@ func (as *AuthService) Login(ctx context.Context, loginData authDTO.LoginUser, i
 
 	err = bcrypt.CompareHashAndPassword([]byte(userFromDB.Password), []byte(loginData.Password))
 	if err != nil {
-		err := errors.New("provided incorrect password")
+		err = errors.New("provided incorrect password")
 		as.loggerService.Info(err.Error(), loginData.Email)
 		return "", nil, commonErrors.NewAPIError(http.StatusUnauthorized, err.Error())
 
 	}
 
-	if err := ctx.Err(); err != nil {
+	if err = ctx.Err(); err != nil {
 		return "", nil, err
 	}
 
@@ -140,7 +140,7 @@ func (as *AuthService) Login(ctx context.Context, loginData authDTO.LoginUser, i
 
 	hashedRefreshToken := as.authenticationMiddleware.HashToken(refreshToken)
 
-	if err := ctx.Err(); err != nil {
+	if err = ctx.Err(); err != nil {
 		return "", nil, err
 	}
 
@@ -170,13 +170,13 @@ func (as *AuthService) RefreshToken(ctx context.Context, refreshToken []byte) (s
 	}
 
 	if tokenWithUserEmailToRefreshToken.ID == 0 {
-		err := errors.New("token not found")
+		err = errors.New("token not found")
 		as.loggerService.Info(err.Error(), nil)
 		return "", commonErrors.NewAPIError(http.StatusUnauthorized, err.Error())
 	}
 
 	if tokenWithUserEmailToRefreshToken.ExpiresAt.Before(time.Now()) {
-		err := errors.New("refresh token expired")
+		err = errors.New("refresh token expired")
 		as.loggerService.Info(err.Error(), nil)
 		return "", commonErrors.NewAPIError(http.StatusUnauthorized, err.Error())
 	}

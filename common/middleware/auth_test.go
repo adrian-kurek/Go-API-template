@@ -21,7 +21,7 @@ func setupAuthControllerDependencies() (*log.Logger, string, string) {
 	loggerService := log.NewLogger("./logs", "2006-01-02", "15:04:05")
 	defer func() {
 		if closeErr := loggerService.Close(); closeErr != nil {
-			fmt.Errorf("failed to properly close file with logs:%s", closeErr.Error())
+			fmt.Println("failed to properly close file with logs:%s", closeErr.Error())
 		}
 	}()
 
@@ -32,7 +32,7 @@ func setupAuthControllerDependencies() (*log.Logger, string, string) {
 
 	accessTokenSecret, ok := os.LookupEnv("ACCESS_TOKEN_SECRET")
 	if !ok {
-		err := errors.New("ACCESS_TOKEN_SECRET variable has not been initialized")
+		err = errors.New("ACCESS_TOKEN_SECRET variable has not been initialized")
 		loggerService.Error(err.Error(), map[string]string{
 			"variable": "ACCESS_TOKEN_SECRET",
 		})
@@ -41,7 +41,7 @@ func setupAuthControllerDependencies() (*log.Logger, string, string) {
 
 	refreshTokenSecret, ok := os.LookupEnv("REFRESH_TOKEN_SECRET")
 	if !ok {
-		err := errors.New("REFRESH_TOKEN_SECRET variable has not been initialized")
+		err = errors.New("REFRESH_TOKEN_SECRET variable has not been initialized")
 		loggerService.Error(err.Error(), map[string]string{
 			"variable": "REFRESH_TOKEN_SECRET",
 		})
