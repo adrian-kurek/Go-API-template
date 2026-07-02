@@ -11,7 +11,6 @@ import (
 	"github.com/slodkiadrianek/Go-API-template/common/logger"
 	authenticationMiddleware "github.com/slodkiadrianek/Go-API-template/common/middleware"
 	config "github.com/slodkiadrianek/Go-API-template/config"
-	"github.com/slodkiadrianek/Go-API-template/internal/user/model"
 	userModel "github.com/slodkiadrianek/Go-API-template/internal/user/model"
 	"github.com/slodkiadrianek/Go-API-template/test/mocks"
 	"github.com/stretchr/testify/mock"
@@ -148,7 +147,7 @@ func TestGenerateAccessToken(t *testing.T) {
 				cacheService,
 			)
 
-			_, err := authorizationMiddleware.GenerateAccessToken(model.User{
+			_, err := authorizationMiddleware.GenerateAccessToken(userModel.User{
 				ID: 1,
 				Email: "jode@gmail.com",
 				Username: "jode1",

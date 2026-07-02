@@ -100,7 +100,7 @@ func (l *Logger) emit(message, typeOfLog string, data any) {
 
 func (l *Logger) initializeLogger() {
 	if _, err := os.Stat(l.logDir); os.IsNotExist(err) {
-		if err := os.Mkdir(l.logDir, os.ModePerm); err != nil {
+		if err := os.Mkdir(l.logDir, 0o750); err != nil {
 			panic(err)
 		}
 	}
@@ -108,7 +108,7 @@ func (l *Logger) initializeLogger() {
 	filename := actualDate.Format(l.dateFormat)
 	l.StartTime = filename
 
-	file, err := os.OpenFile(l.logDir+"/"+filename+".json", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o666)
+	file, err := os.OpenFile(l.logDir+"/"+filename+".json", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 	if err != nil {
 		panic(err)
 	}
@@ -178,7 +178,7 @@ func (l *Logger) Validate() {
 		l.StartTime = actualDate
 		fileName := actualDate
 
-		file, err := os.OpenFile(l.logDir+"/"+fileName+".json", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o666)
+		file, err := os.OpenFile(l.logDir+"/"+fileName+".json", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o600)
 		if err != nil {
 			panic(err)
 		}

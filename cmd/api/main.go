@@ -22,7 +22,6 @@ import (
 
 func main() {
 	loggerSvc := logger.New("./logs", "2006-01-02", "15:04:05")
-	
 	err := config.SetupEnvVariables("./.env")
 	if err != nil {
 		panic(err)

@@ -13,7 +13,6 @@ func ValidateRequestData(dataFromRequest any) error {
 	validate := validator.New(validator.WithRequiredStructEnabled())
 	err := validate.Struct(dataFromRequest)
 	if err != nil {
-
 		var invalidValidationError *validator.InvalidValidationError
 		if errors.As(err, &invalidValidationError) {
 			return err

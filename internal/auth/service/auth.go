@@ -142,7 +142,6 @@ func (as *AuthService) Login(
 		err = errors.New("provided incorrect password")
 		as.loggerService.Info(err.Error(), loginData.Email)
 		return "", nil, commonErrors.NewAPIError(http.StatusUnauthorized, err.Error())
-
 	}
 
 	if err = ctx.Err(); err != nil {

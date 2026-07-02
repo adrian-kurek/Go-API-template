@@ -8,7 +8,7 @@ import (
 )
 
 func SetupEnvVariables(pathToEnvFile string) error {
-	file, err := os.OpenFile(pathToEnvFile, os.O_RDONLY, 0o644)
+	file, err := os.OpenFile(pathToEnvFile, os.O_RDONLY, 0o600)
 	if err != nil {
 		return fmt.Errorf("failed to open file %s: %w", pathToEnvFile, err)
 	}
@@ -38,7 +38,6 @@ func SetupEnvVariables(pathToEnvFile string) error {
 		if err != nil {
 			return err
 		}
-
 	}
 	return nil
 }
