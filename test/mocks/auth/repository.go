@@ -11,12 +11,21 @@ type MockAuthRepository struct {
 	mock.Mock
 }
 
-func (m *MockAuthRepository) InsertRefreshToken(ctx context.Context, ipAddress, deviceInfo, refreshToken string, userID int) error {
+func (m *MockAuthRepository) InsertRefreshToken(
+	ctx context.Context, 
+	ipAddress string,
+	deviceInfo string,
+	refreshToken string,
+	userID int,
+) error {
 	args := m.Called(ctx, ipAddress, deviceInfo, refreshToken, userID)
 	return args.Error(0)
 }
 
-func (m *MockAuthRepository) GetRefreshTokenByTokenHash(ctx context.Context, refreshToken string) (model.TokenWithUserEmailToRefreshToken, error) {
+func (m *MockAuthRepository) GetRefreshTokenByTokenHash(
+	ctx context.Context,
+	refreshToken string,
+) (model.TokenWithUserEmailToRefreshToken, error) {
 	args := m.Called(ctx, refreshToken)
 	return args.Get(0).(model.TokenWithUserEmailToRefreshToken), args.Error(1)
 }

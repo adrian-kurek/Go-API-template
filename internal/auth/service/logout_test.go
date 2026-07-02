@@ -16,7 +16,11 @@ import (
 func TestLogoutUser(t *testing.T) {
 	type args struct {
 		title     string
-		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (
+			authService.AuthRepository,
+			authService.UserRepository,
+			commonInterfaces.AuthenticationMiddleware,
+		)
 		wantErr   bool
 		err       error
 	}
@@ -25,7 +29,11 @@ func TestLogoutUser(t *testing.T) {
 		{
 			title: "with proper data",
 
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -40,13 +48,18 @@ func TestLogoutUser(t *testing.T) {
 		{
 			title: "RemoveTokenFromDB failed",
 
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("12345")
-				mAuthRepository.On("RemoveTokenFromDB", mock.Anything, mock.Anything).Return(errors.New("failed to remove token from DB"))
+				mAuthRepository.On("RemoveTokenFromDB", mock.Anything, mock.Anything).
+				Return(errors.New("failed to remove token from DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -62,7 +75,13 @@ func TestLogoutUser(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService :=  authService.NewAuthService(loggerService,userRepository, authRepository, authorizationMiddleware, emailService)
+			authService :=  authService.NewAuthService(
+				loggerService,
+				userRepository,
+				authRepository,
+				authorizationMiddleware,
+				emailService,
+			)
 
 			err := authService.LogoutUser(ctx, []byte("123456"))
 			if (err != nil) != testScenario.wantErr {
@@ -81,7 +100,11 @@ func TestLogoutUser(t *testing.T) {
 func TestLogoutUserFromAllDevices(t *testing.T) {
 	type args struct {
 		title     string
-		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (
+			authService.AuthRepository,
+			authService.UserRepository,
+			commonInterfaces.AuthenticationMiddleware,
+		)
 		wantErr   bool
 		err       error
 	}
@@ -89,7 +112,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 	testsScenarios := []args{
 		{
 			title: "with proper data",
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
@@ -102,13 +129,17 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		},
 		{
 			title: "RemoveTokenFromDB failed",
-
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 
-				mAuthRepository.On("RemoveTokensFromDBByUserID", mock.Anything, mock.Anything).Return(errors.New("failed to remove token from DB"))
+				mAuthRepository.On("RemoveTokensFromDBByUserID", mock.Anything, mock.Anything).
+				Return(errors.New("failed to remove token from DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -124,7 +155,13 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(
+				loggerService,
+				userRepository,
+				authRepository,
+				authorizationMiddleware,
+				emailService,
+			)
 
 			err := authService.LogoutUserFromAllDevices(ctx, 2)
 			if (err != nil) != testScenario.wantErr {

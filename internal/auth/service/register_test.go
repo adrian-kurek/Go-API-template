@@ -19,7 +19,11 @@ func TestRegister(t *testing.T) {
 	type args struct {
 		title     string
 		user      authDTO.CreateUser
-		setupMock func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock func() (
+			authService.AuthRepository, 
+			authService.UserRepository,
+			commonInterfaces.AuthenticationMiddleware,
+		)
 		wantErr   bool
 		err       error
 	}
@@ -32,7 +36,11 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -53,7 +61,11 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
@@ -74,11 +86,16 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{}, errors.New("failed to find user by email"))
+				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).
+				Return(userModel.User{}, errors.New("failed to find user by email"))
 				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
@@ -93,14 +110,19 @@ func TestRegister(t *testing.T) {
 				Password:        "zaq1@#$rfvbgt5",
 				ConfirmPassword: "zaq1@#$rfvbgt5",
 			},
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID: 0,
 				}, nil)
-				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).Return(errors.New("failed to insert user to DB"))
+				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).
+				Return(errors.New("failed to insert user to DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -116,7 +138,13 @@ func TestRegister(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(
+				loggerService,
+				userRepository,
+				authRepository,
+				authorizationMiddleware,
+				emailService,
+			)
 
 			err := authService.Register(ctx, testScenario.user)
 

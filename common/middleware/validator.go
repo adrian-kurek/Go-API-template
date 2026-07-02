@@ -24,15 +24,30 @@ func ValidateRequestData(dataFromRequest any) error {
 			for _, e := range validateErrs {
 				switch e.Tag() {
 				case "required":
-					return commonErrors.NewAPIError(http.StatusUnprocessableEntity, fmt.Sprintf("the %s field is required", e.Field()))
+					return commonErrors.NewAPIError(
+						http.StatusUnprocessableEntity,
+						fmt.Sprintf("the %s field is required", e.Field()),
+					)
 				case "min":
-					return commonErrors.NewAPIError(http.StatusUnprocessableEntity, fmt.Sprintf("the %s field must be at least %s characters long", e.Field(), e.Param()))
+					return commonErrors.NewAPIError(
+						http.StatusUnprocessableEntity,
+						fmt.Sprintf("the %s field must be at least %s characters long", e.Field(), e.Param()),
+					)
 				case "max":
-					return commonErrors.NewAPIError(http.StatusUnprocessableEntity, fmt.Sprintf("the %s field must be at most %s characters long", e.Field(), e.Param()))
+					return commonErrors.NewAPIError(
+						http.StatusUnprocessableEntity, 
+						fmt.Sprintf("the %s field must be at most %s characters long", e.Field(), e.Param()),
+					)
 				case "email":
-					return commonErrors.NewAPIError(http.StatusUnprocessableEntity, fmt.Sprintf("the %s field must be a valid email address", e.Field()))
+					return commonErrors.NewAPIError(
+						http.StatusUnprocessableEntity, 
+						fmt.Sprintf("the %s field must be a valid email address", e.Field()),
+					)
 				case "eqfield":
-					return commonErrors.NewAPIError(http.StatusUnprocessableEntity, fmt.Sprintf("the %s field must be the same as %s field", e.Field(), e.Param()))
+					return commonErrors.NewAPIError(
+						http.StatusUnprocessableEntity,
+						fmt.Sprintf("the %s field must be the same as %s field", e.Field(), e.Param()),
+					)
 				}
 			}
 			return err

@@ -44,7 +44,8 @@ func TestLogoutUser(t *testing.T) {
 			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
-				mAuthorizationMiddleware.On("BlacklistUser", mock.Anything, mock.Anything).Return(errors.New("failed to process data"))
+				mAuthorizationMiddleware.On("BlacklistUser", mock.Anything, mock.Anything).
+				Return(errors.New("failed to process data"))
 				return mAuthorizationMiddleware, mAuthService, httptest.NewRecorder()
 			},
 			wantErr: true,
@@ -56,7 +57,8 @@ func TestLogoutUser(t *testing.T) {
 			setupMocks: func() (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
-				mAuthorizationMiddleware.On("BlacklistUser", mock.Anything, mock.Anything).Return(context.DeadlineExceeded)
+				mAuthorizationMiddleware.On("BlacklistUser", mock.Anything, mock.Anything).
+				Return(context.DeadlineExceeded)
 				return mAuthorizationMiddleware, mAuthService, httptest.NewRecorder()
 			},
 			wantErr: true,
@@ -140,7 +142,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 	type args struct {
 		title          string
 		setIDInContext bool
-		setupMocks     func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter)
+		setupMocks     func(setInContext bool) (
+			commonInterfaces.AuthenticationMiddleware,
+			authHandler.AuthService,
+			http.ResponseWriter,
+		)
 		wantErr        bool
 		err            error
 	}
@@ -149,7 +155,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "with proper data",
 			setIDInContext: true,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodDelete, "/auth/logoutAll", nil)
@@ -171,7 +181,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "authorization.VerifyToken failed",
 			setIDInContext: true,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodGet, "/auth/verify", nil)
@@ -183,7 +197,8 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 					r = request.SetContext(r, "id", 12)
 				}
 
-				mAuthorizationMiddleware.On("VerifyToken", mock.Anything).Return(r, errors.New("failed to process data"))
+				mAuthorizationMiddleware.On("VerifyToken", mock.Anything).
+				Return(r, errors.New("failed to process data"))
 				return mAuthorizationMiddleware, mAuthService, httptest.NewRecorder()
 			},
 			wantErr: true,
@@ -192,7 +207,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "authorization.VerifyToken context.DeadlineExceeded",
 			setIDInContext: true,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodDelete, "/auth/logoutAll", nil)
@@ -213,7 +232,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "failed to read id from token",
 			setIDInContext: false,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodDelete, "/auth/logoutAll", nil)
@@ -235,7 +258,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "authHandler.AuthService.LogoutUserFromAllDevices failed",
 			setIDInContext: true,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodDelete, "/auth/logoutAll", nil)
@@ -257,7 +284,11 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 		{
 			title:          "authHandler.AuthService.LogoutUserFromAllDevices context.DeadlineExceeded",
 			setIDInContext: true,
-			setupMocks: func(setInContext bool) (commonInterfaces.AuthenticationMiddleware, authHandler.AuthService, http.ResponseWriter) {
+			setupMocks: func(setInContext bool) (
+				commonInterfaces.AuthenticationMiddleware, 
+				authHandler.AuthService,
+				http.ResponseWriter,
+			) {
 				mAuthorizationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthService := new(authMocks.MockAuthService)
 				r, err := http.NewRequest(http.MethodDelete, "/auth/logoutAll", nil)
@@ -270,7 +301,8 @@ func TestLogoutUserFromAllDevices(t *testing.T) {
 				}
 
 				mAuthorizationMiddleware.On("VerifyToken", mock.Anything).Return(r, nil)
-				mAuthService.On("LogoutUserFromAllDevices", mock.Anything, mock.Anything).Return(context.DeadlineExceeded)
+				mAuthService.On("LogoutUserFromAllDevices", mock.Anything, mock.Anything).
+				Return(context.DeadlineExceeded)
 				return mAuthorizationMiddleware, mAuthService, httptest.NewRecorder()
 			},
 			wantErr: true,

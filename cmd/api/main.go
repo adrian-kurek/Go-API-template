@@ -112,11 +112,22 @@ func main() {
 		panic(err)
 	}
 
-	authenticationMiddleware := middleware.NewAuthenticationMiddleware(accessTokenSecret, refreshTokenSecret, loggerService, cacheService)
+	authenticationMiddleware := middleware.NewAuthenticationMiddleware(
+		accessTokenSecret,
+		refreshTokenSecret,
+		loggerService,
+		cacheService,
+	)
 	emailService := mailService.NewEmailService(hostEmail, passwordEmail, loggerService)
 	userRepository := userRepository.NewUserRepository(loggerService, db.DBConnection)
 	authRepository := authRepository.NewAuthRepository(loggerService, db.DBConnection)
-	authService := authService.NewAuthService(loggerService, userRepository, authRepository, authenticationMiddleware, emailService)
+	authService := authService.NewAuthService(
+		loggerService,
+		userRepository,
+		authRepository,
+		authenticationMiddleware,
+		emailService,
+	)
 	authController := authHandler.NewAuthHandler(loggerService, authService, authenticationMiddleware)
 
 	dependenciesConfig := server.NewDependencyConfig(port, *authController)

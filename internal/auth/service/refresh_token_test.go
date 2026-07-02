@@ -18,7 +18,11 @@ func TestRefreshToken(t *testing.T) {
 	type args struct {
 		title        string
 		refreshToken []byte
-		setupMock    func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware)
+		setupMock    func() (
+			authService.AuthRepository,
+			authService.UserRepository,
+			commonInterfaces.AuthenticationMiddleware,
+		)
 		wantErr      bool
 		err          error
 	}
@@ -26,12 +30,17 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "with proper data",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{
 					ID:        1,
 					ExpiresAt: time.Now().Add(10 * time.Minute),
 				}, nil)
@@ -45,12 +54,17 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "GetRefreshTokenByTokenHash failed",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{}, errors.New("failed to get token from DB"))
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{}, errors.New("failed to get token from DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -59,12 +73,17 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "token not found",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{
 					ID: 0,
 				}, nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
@@ -75,12 +94,17 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "refresh token expired",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{
 					ID:        1,
 					ExpiresAt: time.Now().Add(-2 * time.Minute),
 				}, nil)
@@ -92,16 +116,22 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "UpdateLastTimeUsedToken failed",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{
 					ID:        1,
 					ExpiresAt: time.Now().Add(10 * time.Minute),
 				}, nil)
-				mAuthRepository.On("UpdateLastTimeUsedToken", mock.Anything, mock.Anything).Return(errors.New("failed to update last time used token"))
+				mAuthRepository.On("UpdateLastTimeUsedToken", mock.Anything, mock.Anything).
+				Return(errors.New("failed to update last time used token"))
 				// mAuthenticationMiddleware.On("GenerateAccessToken", mock.Anything).Return("123456", nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
@@ -111,17 +141,23 @@ func TestRefreshToken(t *testing.T) {
 		{
 			title:        "GenerateAccessToken failed",
 			refreshToken: []byte("123456789"),
-			setupMock: func() (authService.AuthRepository, authService.UserRepository, commonInterfaces.AuthenticationMiddleware) {
+			setupMock: func() (
+				authService.AuthRepository,
+				authService.UserRepository,
+				commonInterfaces.AuthenticationMiddleware,
+			) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware.On("HashToken", mock.Anything).Return("abcdef")
-				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).Return(authModel.TokenWithUserEmailToRefreshToken{
+				mAuthRepository.On("GetRefreshTokenByTokenHash", mock.Anything, mock.Anything).
+				Return(authModel.TokenWithUserEmailToRefreshToken{
 					ID:        1,
 					ExpiresAt: time.Now().Add(10 * time.Minute),
 				}, nil)
 				mAuthRepository.On("UpdateLastTimeUsedToken", mock.Anything, mock.Anything).Return(nil)
-				mAuthenticationMiddleware.On("GenerateAccessToken", mock.Anything).Return("", errors.New("failed to generate new access token"))
+				mAuthenticationMiddleware.On("GenerateAccessToken", mock.Anything).
+				Return("", errors.New("failed to generate new access token"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -137,7 +173,13 @@ func TestRefreshToken(t *testing.T) {
 			authRepository, userRepository, authorizationMiddleware := testScenario.setupMock()
 			loggerService := setupAuthServiceDependencies()
 			emailService := new(authMocks.MockEmailService)
-			authService := authService.NewAuthService(loggerService, userRepository, authRepository, authorizationMiddleware, emailService)
+			authService := authService.NewAuthService(
+				loggerService,
+				userRepository,
+				authRepository,
+				authorizationMiddleware,
+				emailService,
+			)
 
 			_, err := authService.RefreshToken(ctx, testScenario.refreshToken)
 			if (err != nil) != testScenario.wantErr {
