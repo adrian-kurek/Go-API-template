@@ -9,6 +9,10 @@ import (
 	"github.com/slodkiadrianek/Go-API-template/internal/auth/routes"
 )
 
+const defaultReadTimeout = 50 * time.Second
+const defaultWriteTimeout = 50 * time.Second
+const defaultIdleTimeout = 30 * time.Second
+
 type DependencyConfig struct {
 	port        string
 	authHandler authHandler.AuthHandler
@@ -39,9 +43,9 @@ func (s *Server) Start() error {
 	s.server = &http.Server{
 		Addr:         ":" + s.config.port,
 		Handler:      s.router,
-		ReadTimeout:  50 * time.Second,
-		WriteTimeout: 50 * time.Second,
-		IdleTimeout:  30 * time.Second,
+		ReadTimeout:  defaultReadTimeout,
+		WriteTimeout: defaultWriteTimeout,
+		IdleTimeout:  defaultIdleTimeout,
 	}
 	return s.server.ListenAndServe()
 }

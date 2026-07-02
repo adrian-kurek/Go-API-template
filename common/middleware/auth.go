@@ -42,7 +42,8 @@ func NewAuthenticationMiddleware(
 }
 
 func (am *AuthenticationMiddleware) GenerateRefreshToken() ([]byte, error) {
-	bytes := make([]byte, 64)
+	lengthOfToken := 64
+	bytes := make([]byte, lengthOfToken)
 
 	_, err := rand.Read(bytes)
 	if err != nil {

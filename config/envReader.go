@@ -23,8 +23,9 @@ func SetupEnvVariables(pathToEnvFile string) error {
 			continue
 		}
 
-		parts := strings.SplitN(line, "=", 2)
-		if len(parts) != 2 {
+		numberOfParts := 2
+		parts := strings.SplitN(line, "=", numberOfParts)
+		if len(parts) != numberOfParts {
 			return fmt.Errorf("invalid format at line %d: %s", lineNum, line)
 		}
 

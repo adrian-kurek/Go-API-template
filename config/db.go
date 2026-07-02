@@ -24,17 +24,22 @@ var migrationDirs = []string{
 	"refresh_tokens",
 }
 
+const defaultConnMaxIdleTime = 30 * time.Second
+const defaultMaxOpenConns = 20
+const defaultMaxIdleConns = 20
+const defaultDBTimeout = 5 * time.Second
+
 func NewDB(databaseLink, dbDriver string) (*DB, error) {
 	dbConnection, err := sql.Open(dbDriver, databaseLink)
 	if err != nil {
 		return nil, err
 	}
 
-	dbConnection.SetConnMaxIdleTime(30 * time.Second)
-	dbConnection.SetMaxOpenConns(20)
-	dbConnection.SetMaxIdleConns(20)
+	dbConnection.SetConnMaxIdleTime(defaultConnMaxIdleTime)
+	dbConnection.SetMaxOpenConns(defaultMaxOpenConns)
+	dbConnection.SetMaxIdleConns(defaultMaxIdleConns)
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), defaultDBTimeout)
 	defer cancel()
 
 	if err = dbConnection.PingContext(ctx); err != nil {

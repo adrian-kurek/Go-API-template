@@ -5,6 +5,8 @@ import (
 	gomail "gopkg.in/gomail.v2"
 )
 
+const defaultMailPort = 587
+
 type EmailService struct {
 	loggerService commonInterfaces.Logger
 	hostEmail     string
@@ -26,7 +28,7 @@ func (es *EmailService) SendEmail(to, subject, body string) error {
 	message.SetHeader("Subject", subject)
 	message.SetBody("text/html", body)
 
-	dialer := gomail.NewDialer("smtp.gmail.com", 587, es.hostEmail, es.emailPassword)
+	dialer := gomail.NewDialer("smtp.gmail.com", defaultMailPort, es.hostEmail, es.emailPassword)
 	if err := dialer.DialAndSend(message); err != nil {
 		es.loggerService.Error("failed to send email", err)
 		return err
