@@ -50,7 +50,7 @@ func TestLogin(t *testing.T) {
 				mAuthRepository.On("InsertRefreshToken",
 				mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything).
 				Return(nil)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: true,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -65,7 +65,7 @@ func TestLogin(t *testing.T) {
 			err:     nil,
 		},
 		{
-			title: "FindUserByEmail failed",
+			title: "FindByEmail failed",
 			user: authDTO.LoginUser{
 				Email:    "joedoe@gmail.com",
 				Password: "zasfsafds@#!sdwe32",
@@ -81,7 +81,7 @@ func TestLogin(t *testing.T) {
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).
 				Return(userModel.User{}, errors.New("failed to get user from DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware, mEmailService
 			},
@@ -105,7 +105,7 @@ func TestLogin(t *testing.T) {
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID: 0,
 				}, nil)
 
@@ -132,7 +132,7 @@ func TestLogin(t *testing.T) {
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mAuthenticationMiddleware.On("GenerateAccessToken", mock.Anything).Return("123245", nil)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					EmailVerified: false,
 					ID:            1,
 				}, nil)
@@ -161,7 +161,7 @@ func TestLogin(t *testing.T) {
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).
 				Return(errors.New("failed to send email with activation link"))
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: false,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -189,7 +189,7 @@ func TestLogin(t *testing.T) {
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mEmailService := new(authMocks.MockEmailService)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: false,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -219,7 +219,7 @@ func TestLogin(t *testing.T) {
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: true,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -247,7 +247,7 @@ func TestLogin(t *testing.T) {
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: true,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -277,7 +277,7 @@ func TestLogin(t *testing.T) {
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
 				mEmailService := new(authMocks.MockEmailService)
 				mEmailService.On("SendEmail", mock.Anything, mock.Anything, mock.Anything).Return(nil)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: true,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",
@@ -311,7 +311,7 @@ func TestLogin(t *testing.T) {
 				mAuthRepository.On("InsertRefreshToken", 
 				mock.Anything, mock.Anything, mock.Anything, mock.Anything, mock.Anything).
 				Return(errors.New("failed to insert refresh token to DB"))
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID:            1,
 					EmailVerified: true,
 					Password:      "$2a$12$uqfZc1qMbaeN2HKUQhY6SOimGPw6j6Vam6njGSJfbz.bghZGAwkOK",

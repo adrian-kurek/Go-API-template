@@ -44,10 +44,10 @@ func TestRegister(t *testing.T) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID: 0,
 				}, nil)
-				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).Return(nil)
+				mUserRepository.On("Create", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: false,
@@ -69,10 +69,10 @@ func TestRegister(t *testing.T) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID: 1,
 				}, nil)
-				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).Return(nil)
+				mUserRepository.On("Create", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -94,9 +94,9 @@ func TestRegister(t *testing.T) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).
 				Return(userModel.User{}, errors.New("failed to find user by email"))
-				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).Return(nil)
+				mUserRepository.On("Create", mock.Anything, mock.Anything, mock.Anything).Return(nil)
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},
 			wantErr: true,
@@ -118,10 +118,10 @@ func TestRegister(t *testing.T) {
 				mAuthRepository := new(authMocks.MockAuthRepository)
 				mUserRepository := new(mocks.MockUserRepository)
 				mAuthenticationMiddleware := new(authMocks.MockAuthorizationMiddleware)
-				mUserRepository.On("FindUserByEmail", mock.Anything, mock.Anything).Return(userModel.User{
+				mUserRepository.On("FindByEmail", mock.Anything, mock.Anything).Return(userModel.User{
 					ID: 0,
 				}, nil)
-				mAuthRepository.On("RegisterUser", mock.Anything, mock.Anything, mock.Anything).
+				mUserRepository.On("Create", mock.Anything, mock.Anything, mock.Anything).
 				Return(errors.New("failed to insert user to DB"))
 				return mAuthRepository, mUserRepository, mAuthenticationMiddleware
 			},

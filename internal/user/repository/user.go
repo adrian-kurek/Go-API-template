@@ -57,7 +57,7 @@ func (ur *UserRepository) Create(ctx context.Context, user authDTO.CreateUser, h
 }
 
 func (ur *UserRepository) FindByEmail(ctx context.Context, email string) (model.User, error) {
-	query := "SELECT id,email, username,password,email_verified,created_at,updated_at FROM USERS WHERE email = $1"
+	query := "SELECT id, email, username, password, email_verified, created_at, updated_at FROM USERS WHERE email = $1"
 	stmt, err := ur.db.PrepareContext(ctx, query)
 	if err != nil {
 		ur.loggerService.Error(commonErrors.FailedToPrepareQuery, map[string]string{
